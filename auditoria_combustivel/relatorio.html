@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:16mm 15mm}
+body{font-family:Inter,DejaVu Sans,sans-serif;color:#1d2433;font-size:10.5pt;line-height:1.45}
+h1{font-size:20pt;margin:0 0 2px}
+.sub{color:#5b6475;margin-bottom:14px}
+h2{font-size:13pt;border-bottom:2px solid #1d2433;padding-bottom:3px;margin:20px 0 8px;page-break-after:avoid}
+h3{font-size:11pt;margin:12px 0 4px}
+table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:9.5pt;page-break-inside:avoid}
+th{background:#1d2433;color:#fff;text-align:left;padding:5px 6px}
+td{padding:4px 6px;border-bottom:1px solid #dde1e8}
+td.n,th.n{text-align:right}
+tr.alert td{background:#fdecec;color:#9b1c1c;font-weight:600}
+tr.tot td{font-weight:700;border-top:2px solid #1d2433}
+.box{border-left:4px solid #c0392b;background:#fbf3f2;padding:8px 12px;margin:10px 0}
+.box.ok{border-color:#2e7d32;background:#f1f8f2}
+.box.note{border-color:#8a94a6;background:#f4f5f7}
+.kpis{display:flex;gap:10px;margin:8px 0}
+.kpi{flex:1;border:1px solid #dde1e8;border-radius:6px;padding:8px 10px}
+.kpi b{display:block;font-size:16pt}
+.kpi span{color:#5b6475;font-size:9pt}
+ol li,ul li{margin-bottom:5px}
+.small{font-size:8.5pt;color:#5b6475}
+</style></head><body>
+
+<h1>Auditoria de abastecimento: consumo e quilometragem</h1>
+<div class="sub">Rosário Alvorada · Posto de Combustível Prata · 09/11/2026 a 28/11/2026 · fonte: 3 planilhas semanais</div>
+
+<div class="box"><b>Conclusão:</b> há indícios fortes de que as quilometragens não foram lidas do hodômetro e de que alguns abastecimentos não cabem no consumo real dos veículos. As planilhas <b>não provam</b> fraude sozinhas, porque não registram os litros. A prova sai dos cupons fiscais do posto (ver seção 5).</div>
+
+<div class="kpis">
+<div class="kpi"><span>Total gasto nas 3 semanas</span><b>R$ 9.186,11</b></div>
+<div class="kpi"><span>Caminhão SND-8E06</span><b>≈3,8 km/L</b><span>R$ 1,64 por km</span></div>
+<div class="kpi"><span>Fiat Strada SMS-0C38</span><b>≈8,0 km/L</b><span>R$ 0,78 por km</span></div>
+<div class="kpi"><span>Gasto sem controle</span><b>R$ 1.641</b><span>sem placa ou sem km</span></div>
+</div>
+
+<h2>1. Método e limitações</h2>
+<ul>
+<li>As planilhas trazem apenas valor em R$, data, autorizador e km. <b>Não há litros nem preço por litro.</b></li>
+<li>O consumo de cada trecho foi calculado como: valor abastecido ÷ km rodados desde o abastecimento anterior. Assim, o combustível abastecido é atribuído aos km rodados antes dele, como no método de tanque cheio.</li>
+<li>O km/L é uma estimativa feita com preços assumidos: <b>diesel R$ 6,20/L</b> e <b>gasolina R$ 6,30/L</b>. Se o preço real for outro, o km/L muda na mesma proporção. O R$/km não depende do preço.</li>
+<li>Abastecimentos parciais fazem um trecho variar em relação ao outro. Por isso, a média do período é o dado mais confiável. Os trechos isolados servem para apontar onde investigar.</li>
+</ul>
+
+<h2>2. Consumo por veículo</h2>
+<h3>Caminhão Mercedes SND-8E06 (10/11 a 26/11)</h3>
+<table><tr><th>Trecho (km)</th><th class="n">Rodou</th><th class="n">Abasteceu</th><th class="n">R$/km</th><th class="n">km/L est.</th></tr>
+<tr class="alert"><td>53130 → 53800 (11/11)</td><td class="n">670</td><td class="n">R$ 478,06</td><td class="n">0,71</td><td class="n">8,7</td></tr>
+<tr class="alert"><td>53800 → 54100 (12/11)</td><td class="n">300</td><td class="n">R$ 815,06</td><td class="n">2,72</td><td class="n">2,3</td></tr>
+<tr><td>54100 → 54580 (16/11)</td><td class="n">480</td><td class="n">R$ 845,02</td><td class="n">1,76</td><td class="n">3,5</td></tr>
+<tr class="alert"><td>54580 → 54760 (21/11)</td><td class="n">180</td><td class="n">R$ 441,63</td><td class="n">2,45</td><td class="n">2,5</td></tr>
+<tr><td>54760 → 55350 (25/11)</td><td class="n">590</td><td class="n">R$ 790,01</td><td class="n">1,34</td><td class="n">4,6</td></tr>
+<tr class="alert"><td>55350 → 55710 (26/11)</td><td class="n">360</td><td class="n">R$ 858,02</td><td class="n">2,38</td><td class="n">2,6</td></tr>
+<tr class="tot"><td>Total</td><td class="n">2.580</td><td class="n">R$ 4.227,80</td><td class="n">1,64</td><td class="n">≈3,8</td></tr></table>
+<div class="small">Não entram no cálculo: o abastecimento inicial de 10/11 (R$ 852,16, ponto de partida) e o Arla de 12/11 (R$ 110,00).</div>
+
+<div style="page-break-inside:avoid"><h3>Fiat Strada SMS-0C38 (11/11 a 28/11)</h3>
+<table><tr><th>Trecho (km)</th><th class="n">Rodou</th><th class="n">Abasteceu</th><th class="n">R$/km</th><th class="n">km/L est.</th></tr>
+<tr><td>71172 → 71740 (12/11)</td><td class="n">568</td><td class="n">R$ 307,01</td><td class="n">0,54</td><td class="n">11,7</td></tr>
+<tr class="alert"><td>71740 → 71920 (14/11)</td><td class="n">180</td><td class="n">R$ 321,00</td><td class="n">1,78</td><td class="n">3,5</td></tr>
+<tr><td>71920 → 72348 (15/11)</td><td class="n">428</td><td class="n">R$ 289,03</td><td class="n">0,68</td><td class="n">9,3</td></tr>
+<tr><td>72348 → 72731 (17/11)</td><td class="n">383</td><td class="n">R$ 210,04</td><td class="n">0,55</td><td class="n">11,5</td></tr>
+<tr class="alert"><td>72731 → 72817 (19/11)</td><td class="n">86</td><td class="n">R$ 207,61</td><td class="n">2,41</td><td class="n">2,6</td></tr>
+<tr><td>72817 → 73078 (26/11)</td><td class="n">261</td><td class="n">R$ 239,03</td><td class="n">0,92</td><td class="n">6,9</td></tr>
+<tr><td>73078 → 73430 (27/11)</td><td class="n">352</td><td class="n">R$ 247,01</td><td class="n">0,70</td><td class="n">9,0</td></tr>
+<tr><td>73430 → 73790 (28/11)</td><td class="n">360</td><td class="n">R$ 230,08</td><td class="n">0,64</td><td class="n">9,9</td></tr>
+<tr class="tot"><td>Total</td><td class="n">2.618</td><td class="n">R$ 2.050,81</td><td class="n">0,78</td><td class="n">≈8,0</td></tr></table>
+<div class="small">Não entram no cálculo: 09/11 (R$ 276,20, sem km anotado) e 11/11 (R$ 138,01, ponto de partida). Uma Strada a gasolina costuma fazer de 11 a 12 km/L. A média de 8 km/L está cerca de 30% pior que isso. Sem os dois trechos marcados em vermelho, a média sobe para ≈9,7 km/L.</div></div>
+
+<h2>3. Indícios de quilometragem criada ou ajustada</h2>
+<ol>
+<li><b>Todas as 7 leituras do caminhão terminam em zero</b> (53130, 53800, 54100, 54580, 54760, 55350, 55710). Num hodômetro real, cada final de 0 a 9 aparece com a mesma frequência. A chance de 7 em 7 terminarem em zero por acaso é de 1 em 10 milhões. Na Strada, 4 de 9 terminam em zero (chance de ≈0,8%). Conclusão: os números <b>não foram copiados do hodômetro</b>. Ou foram arredondados, ou foram estimados ou inventados.</li>
+<li><b>A Strada recebeu R$ 207,61 (≈33 L) depois de rodar só 86 km</b> entre 17 e 19/11. O consumo esperado nesse percurso é de ≈8 L, e o tanque é de 55 L. A linha de 19/11 aparece <b>antes</b> da de 17/11 na planilha, o que sugere preenchimento posterior.</li>
+<li><b>A Strada recebeu R$ 321,00 (≈51 L, quase o tanque cheio) depois de rodar só 180 km</b> em 14/11. O consumo esperado nesse percurso é de ≈15 L. Esse lançamento e o do item 2 somam R$ 528 para 266 km.</li>
+<li><b>O caminhão oscila de 2,3 a 8,7 km/L na mesma semana.</b> Três dos seis trechos ficam entre 2,3 e 2,6 km/L. O caso mais grave: R$ 790,01 em 25/11 e, no dia seguinte, R$ 858,02 (≈138 L) depois de só 360 km. O trecho de 8,7 km/L sugere que a km de 11/11 (53800) está errada.</li>
+<li><b>Data errada:</b> "11/09/2026" dentro da semana de 09 a 15/11. É provavelmente digitação, mas reforça a hipótese de preenchimento posterior.</li>
+</ol>
+<div class="box note"><b>O que não é indício:</b> quase todos os valores terminam em centavos baixos (R$ 321,00, R$ 790,01, R$ 858,02). Isso é normal: o frentista arredonda para o real inteiro.</div>
+
+<h2>4. Gastos sem possibilidade de auditoria</h2>
+<table><tr><th>Lançamento</th><th>Data</th><th>Autorização</th><th class="n">Valor</th><th>Problema</th></tr>
+<tr><td>Carro Thiago</td><td>09/11</td><td>Thiago</td><td class="n">R$ 356,05</td><td>sem placa e sem km; autorizou o próprio carro</td></tr>
+<tr><td>Carro Thiago</td><td>21/11</td><td>Thiago</td><td class="n">R$ 375,08</td><td>sem placa e sem km; autorizou o próprio carro</td></tr>
+<tr><td>Tonel loja (motos 0 km)</td><td>21/11</td><td>Thiago</td><td class="n">R$ 800,00</td><td>≈127 L sem conferência de destino</td></tr>
+<tr><td>Arla caminhão</td><td>12/11</td><td>Gerson</td><td class="n">R$ 110,00</td><td>sem km</td></tr>
+<tr class="tot"><td colspan="3">Total</td><td class="n">R$ 1.641,13</td><td></td></tr></table>
+
+<h2>5. Próximos passos para confirmar</h2>
+<ol>
+<li>Pedir ao Posto Prata os <b>cupons fiscais com litros, preço por litro e horário</b> de cada abastecimento. Litros acima da capacidade do tanque, ou dois abastecimentos de tanque cheio sem km suficiente entre eles, comprovam o desvio.</li>
+<li>Descobrir o <b>modelo exato do caminhão e a capacidade do tanque</b>. Se for um Accelo (≈150 L), os 138 L de 26/11, um dia depois de ≈127 L, ficam praticamente impossíveis.</li>
+<li>Conferir pessoalmente a km atual: a última anotada é 55710 no caminhão e 73790 na Strada.</li>
+<li>Daqui pra frente: <b>foto do hodômetro com data</b> em cada abastecimento, registro dos litros e <b>proibição de que alguém autorize o abastecimento do próprio veículo</b>.</li>
+</ol>
+<div class="small">Os valores em litros e km/L são estimativas feitas com os preços assumidos na seção 1 e devem ser recalculados com os cupons fiscais.</div>
+</body></html>
