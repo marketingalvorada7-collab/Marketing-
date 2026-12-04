@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de Impulsionamento Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an internal targeting sheet for the digital sales team
+   IDEA the regional sales map pinned on a dealership wall, polos and cities marked in Honda red
+   PICTURE the state drawn municipality by municipality, focus cities filled by priority, bubbles sized by parts stores
+   COLOUR white ground, Honda red #cc0000 in three steps, deep blue #1b3a8c for structure, pink for the Chapadinha model
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT laptop: map 60% left, ranked list right; phone: title, map, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101218);--ink:light-dark(#14171f,#eef0f4);--mut:light-dark(#5a606e,#a4aab7);--line:light-dark(#e3e5eb,#2b303d);--land:light-dark(#eceef2,#222632);--edge:light-dark(#ffffff,#101218);--blue:light-dark(#1b3a8c,#9db2ff);--strip:#1b3a8c;--t1:#cc0000;--t2:light-dark(#ee6b5d,#e2604f);--t3:light-dark(#f7c3bb,#6d2c27);--pink:light-dark(#e2589a,#e46aa5);--panel:light-dark(#f6f7f9,#171a22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--strip);color:#fff;padding:14px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.top b{font-weight:800;letter-spacing:-.01em}
+.top span{opacity:.85;font-size:14px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 18px;color:var(--mut);max-width:70ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button,.chips button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--t1);border-color:var(--t1);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{min-height:36px;font-size:14px;padding:0 12px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select{font:15px Archivo,sans-serif;min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px}
+.kpis div{background:var(--bg);padding:12px 14px}
+.kpis b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpis small{color:var(--mut);font-size:13px}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.fig{position:relative;min-height:560px;background:var(--panel);border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+svg text{font:600 13px Archivo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+svg text.big{font-size:17px;font-weight:800}
+svg path.f,svg circle{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.side{display:flex;flex-direction:column;gap:12px}
+.info{background:var(--panel);border:1px solid var(--line);padding:12px 14px;min-height:92px}
+.info h3{margin:0 0 2px;font-size:20px;font-weight:800}
+.info p{margin:0;font-size:14px;color:var(--mut)}
+.info dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;margin:8px 0 0}
+.info dt{font-size:13px;color:var(--mut)}
+.info dd{margin:0;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{border-top:2px solid var(--ink);max-height:600px;overflow-y:auto}
+.row{display:grid;grid-template-columns:2em minmax(0,1fr) 4.2em;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 4px;color:var(--ink);font:15px Archivo,sans-serif;cursor:pointer;min-height:44px}
+.row:hover,.row[aria-current=true]{background:var(--panel)}
+.row .n{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
+.row .c b{font-weight:600}
+.row .c small{color:var(--mut);font-size:13px;margin-left:6px}
+.row .bar{height:6px;border-radius:3px;margin-top:4px}
+.row .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;border-top:1px solid var(--line);margin-top:24px;padding-top:18px;font-size:15px}
+.notes h2{font-size:17px;margin:0 0 6px;font-weight:800}
+.notes p,.notes ul{margin:0 0 8px;color:var(--mut)}
+.notes ul{padding-left:18px}
+.src{font-size:13px;color:var(--mut);margin-top:16px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}.list{max-height:none}}
+@media(max-width:600px){.fig{min-height:380px}.info dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="top"><b>Alvorada Motos · Vendas Digitais</b><span>Uso interno · mapa de cidades-foco para impulsionamento</span></div>
+<main class="band">
+  <h1 id="ttl">Onde impulsionar as vendas digitais</h1>
+  <p class="lead" id="lead">Cidades-foco por estado, classificadas pelo número de lojas de peças de moto. Toque numa cidade no mapa ou na lista para ver os números.</p>
+  <nav class="tabs" id="tabs" aria-label="Região"></nav>
+  <div class="kpis" id="kpis"></div>
+  <div class="main">
+    <div>
+      <div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa das cidades-foco"></svg><div class="wait" id="wait">Carregando mapa…</div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="side">
+      <div class="chips" id="chips"></div>
+      <div class="info" id="info"></div>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+  <section class="notes">
+    <div><h2>Como ler a prioridade</h2><p>Em cada estado as cidades-foco são divididas em três faixas pelo número de lojas de peças: o terço com mais lojas é prioridade alta, o do meio é média e o restante é base. A bolha no mapa cresce com o número de lojas.</p></div>
+    <div><h2>Como usar no impulsionamento</h2><ul><li>Prioridade alta: verba e campanhas próprias por cidade.</li><li>Média: campanhas agrupadas por polo.</li><li>Base: só remarketing e ofertas pontuais.</li><li>No gerenciador de anúncios, segmentar por cidade com raio de até 15 km.</li></ul></div>
+    <div><h2>Antes de usar</h2><ul><li>Loja de peças mede o mercado de peças, não a venda de motos. Para moto, cruzar com emplacamentos e com os leads de cada cidade.</li><li>Confirmar com a Honda se o PI e o PA estão dentro da área de atuação da Alvorada antes de impulsionar motos nesses estados.</li><li>São Luís não está na base da estratégia e por isso não aparece.</li></ul></div>
+  </section>
+  <p class="src">Fonte: lojas de peças = empresas ativas no CNAE 4541-2/06, Econodata (CNPJ/Receita Federal), consulta em 14/11/2026. Motos = motocicletas e motonetas, frota 2025 (IBGE Cidades/SENATRAN). Limites municipais: malha do IBGE (geodata-br), simplificada.</p>
+</main>
+<script>
+{
+const MA=[["Barreirinhas","Rosário",74],["Santa Rita","Rosário",34],["Rosário","Rosário",25],["Açailândia","Açailândia",54],["Buriticupu","Açailândia",60],["Itinga do Maranhão","Açailândia",14],["Imperatriz","Imperatriz",178],["Estreito","Imperatriz",30],["João Lisboa","Imperatriz",13],["Grajaú","Grajaú",51],["Amarante do Maranhão","Grajaú",30],["Arame","Grajaú",33],["Balsas","Balsas",57],["São João dos Patos","Balsas",21],["Carolina","Balsas",15],["Chapadinha","Chapadinha",111],["Itapecuru Mirim","Chapadinha",47],["Vargem Grande","Chapadinha",46],["Barra do Corda","Presidente Dutra",82],["Presidente Dutra","Presidente Dutra",33],["Colinas","Presidente Dutra",39],["Pinheiro","Pinheiro",82],["São Bento","Pinheiro",32],["Santa Helena","Pinheiro",17],["Bacabal","Bacabal",83],["Pedreiras","Bacabal",36],["Lago da Pedra","Bacabal",68],["Caxias","Caxias",106],["Timon","Caxias",91],["Codó","Caxias",71],["Santa Inês","Santa Inês",78],["Zé Doca","Santa Inês",36],["Santa Luzia","Santa Inês",61]];
+const PI=[["Teresina",268982,514],["Parnaíba",67537,89],["Picos",42009,66],["Floriano",31799,61],["Esperantina",11666,51],["Piripiri",27614,44],["José de Freitas",11636,43],["União",11321,39],["Barras",11854,35],["Altos",13309,34],["Castelo do Piauí",4188,34],["Miguel Alves",4200,33],["Pedro II",9721,30],["Campo Maior",23112,28],["Piracuruca",10522,27]];
+const PA=[["Belém",235862,382],["Ananindeua",91754,211],["Parauapebas",85795,183],["Altamira",54592,157],["Santarém",66343,155],["Marabá",92621,146],["Castanhal",63667,141],["Itaituba",42302,124],["Novo Repartimento",18881,106],["Alenquer",9994,105],["Bragança",24184,105],["Redenção",52651,102],["São Félix do Xingu",20372,97],["Tailândia",25583,93],["Monte Alegre",14367,90]];
+const CH=["Chapadinha","Belágua","Urbano Santos","São Benedito do Rio Preto","Presidente Vargas","Nina Rodrigues","Itapecuru Mirim","Vargem Grande","Mata Roma","Anapurus","Brejo","Buriti","Santa Quitéria do Maranhão","Milagres do Maranhão","São Bernardo","Magalhães de Almeida","Santana do Maranhão"];
+const TABS=[
+ {id:"MA",uf:"MA",nome:"Maranhão",cid:MA.map(([n,p,l])=>({n,p,l,m:null})),ttl:"Maranhão: 33 cidades-foco em 11 polos",lead:"Imperatriz, Chapadinha e Caxias concentram as maiores bases de lojas de peças. O Polo Caxias é o mais forte (268 lojas nas 3 cidades), seguido de Imperatriz (221) e Chapadinha (204).",tot:{l:1808}},
+ {id:"PI",uf:"PI",nome:"Piauí",cid:PI.map(([n,m,l])=>({n,p:null,l,m})),ttl:"Piauí: Teresina sozinha vale 20% do estado",lead:"As 15 cidades somam 45% das lojas de peças e 62% das motos do Piauí. Teresina forma uma mesma área urbana com Timon (MA), do Polo Caxias.",tot:{l:2519,m:893399}},
+ {id:"PA",uf:"PA",nome:"Pará",cid:PA.map(([n,m,l])=>({n,p:null,l,m})),ttl:"Pará: Belém e Ananindeua lideram, sudeste puxa",lead:"As 15 cidades somam 39% das lojas e 53% das motos do Pará. Marabá e Parauapebas ficam na área de influência dos polos Imperatriz e Açailândia.",tot:{l:5580,m:1681702}},
+ {id:"CH",uf:"MA",nome:"Região Chapadinha",reg:CH,cid:MA.filter(c=>c[1]==="Chapadinha").map(([n,p,l])=>({n,p,l,m:null})),ttl:"Região Chapadinha: 17 municípios no mapa-modelo",lead:"Recorte do mapa-modelo da regional. Só Chapadinha, Itapecuru Mirim e Vargem Grande têm lojas de peças levantadas na base da estratégia; os demais aparecem sem número."}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?"–":n.toLocaleString("pt-BR");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TIER=["Alta","Média","Base"],TC=["var(--t1)","var(--t2)","var(--t3)"];
+let GEO=null,tab=TABS[0],sel=null,ftier=-1,fpolo="";
+for(const t of TABS){const n=t.cid.length,s=[...t.cid].sort((a,b)=>b.l-a.l);s.forEach((c,i)=>c.t=i<Math.ceil(n/3)?0:i<Math.ceil(2*n/3)?1:2)}
+$("tabs").innerHTML=TABS.map(t=>`<button id="tab-${t.id}" data-t="${t.id}" aria-pressed="false">${esc(t.nome)}</button>`).join("");
+function visible(c){return (ftier<0||c.t===ftier)&&(!fpolo||c.p===fpolo)}
+function renderSide(){
+  const t=tab,list=[...t.cid].sort((a,b)=>b.l-a.l),max=list[0]?.l||1;
+  const polos=[...new Set(t.cid.map(c=>c.p).filter(Boolean))];
+  $("chips").innerHTML=["Todas",...TIER].map((x,i)=>`<button data-f="${i-1}" aria-pressed="${ftier===i-1}">${x}</button>`).join("")+(t.id==="MA"?`<select id="polo" aria-label="Polo"><option value="">Todos os polos</option>${polos.map(p=>`<option${p===fpolo?" selected":""}>${esc(p)}</option>`).join("")}</select>`:"");
+  $("list").innerHTML=list.filter(visible).map((c,i)=>`<button class="row" data-c="${esc(c.n)}" aria-current="${sel===c.n}"><span class="n">${i+1}</span><span class="c"><b>${esc(c.n)}</b>${c.p?`<small>${esc(c.p)}</small>`:""}<div class="bar" style="width:${(c.l/max*100).toFixed(1)}%;background:${TC[c.t]}"></div></span><span class="v">${fmt(c.l)}</span></button>`).join("")||`<p style="padding:12px;color:var(--mut)">Nenhuma cidade nesse filtro.</p>`;
+  const c=t.cid.find(x=>x.n===sel);
+  if(c){$("info").innerHTML=`<h3>${esc(c.n)}</h3><p>${c.p?"Polo "+esc(c.p)+" · ":""}Prioridade ${TIER[c.t].toLowerCase()}</p><dl><div><dt>Lojas de peças</dt><dd>${fmt(c.l)}</dd></div><div><dt>Motos</dt><dd>${fmt(c.m)}</dd></div><div><dt>Motos por loja</dt><dd>${c.m?fmt(Math.round(c.m/c.l)):"–"}</dd></div></dl>`}
+  else if(sel){$("info").innerHTML=`<h3>${esc(sel)}</h3><p>Município da região Chapadinha sem lojas de peças levantadas na base da estratégia.</p>`}
+  else $("info").innerHTML=`<h3>${esc(t.nome)}</h3><p>Toque numa cidade no mapa ou na lista. Valor à direita = lojas de peças.</p>`;
+}
+function renderTop(){
+  const t=tab,L=t.cid.reduce((s,c)=>s+c.l,0),M=t.cid.reduce((s,c)=>s+(c.m||0),0);
+  $("ttl").textContent=t.ttl;$("lead").textContent=t.lead;
+  for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.dataset.t===t.id);
+  const k=t.id==="CH"?[[t.reg.length,"municípios na região"],[t.cid.length,"com lojas levantadas"],[fmt(L),"lojas de peças"]]:[[t.cid.length,"cidades-foco"],[fmt(L),"lojas de peças"],t.tot.m?[Math.round(L/t.tot.l*100)+"%","das lojas do estado"]:[t.cid.filter(c=>c.t===0).length,"com prioridade alta"],t.tot.m?[fmt(M),"motos em circulação"]:[new Set(t.cid.map(c=>c.p)).size,"polos"]];
+  $("kpis").innerHTML=k.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join("");
+  $("legend").innerHTML=t.id==="CH"?`<span><i style="background:var(--pink)"></i>Região Chapadinha</span><span><i style="background:var(--t1);border-radius:50%"></i>Bolha = lojas de peças</span>`:TIER.map((x,i)=>`<span><i style="background:${TC[i]}"></i>Prioridade ${x.toLowerCase()}</span>`).join("")+`<span><i style="background:var(--land);border:1px solid var(--line)"></i>Fora do foco</span>`;
+}
+function centroid(r){let a=0,x=0,y=0;for(let i=0,j=r.length-1;i<r.length;j=i++){const f=r[j][0]*r[i][1]-r[i][0]*r[j][1];a+=f;x+=(r[j][0]+r[i][0])*f;y+=(r[j][1]+r[i][1])*f}return a?[x/(3*a),y/(3*a),Math.abs(a/2)]:[r[0][0],r[0][1],0]}
+const svg=$("map");
+function draw(){
+  if(!GEO)return;
+  const t=tab,W=svg.clientWidth,H=svg.clientHeight,pad=W<520?14:28;
+  let feats=GEO.filter(f=>f.uf===t.uf);if(t.reg)feats=feats.filter(f=>t.reg.includes(f.n));
+  let lat0=0,n=0;for(const f of feats)for(const r of f.g)for(const p of r){lat0+=p[1];n++}
+  const k=Math.cos(lat0/n*Math.PI/180);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const f of feats)for(const r of f.g)for(const [x,y] of r){const X=x*k;if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}
+  const s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+  const P=([x,y])=>[(x*k-x0)*s+ox,(y1-y)*s+oy];
+  const by=Object.fromEntries(t.cid.map(c=>[c.n,c])),maxL=Math.max(...t.cid.map(c=>c.l));
+  let paths="",dots=[],labs=[];
+  for(const f of feats){
+    const c=by[f.n],d=f.g.map(r=>"M"+r.map(p=>P(p).map(v=>v.toFixed(1)).join(",")).join("L")+"Z").join("");
+    const fill=t.reg?"var(--pink)":c?TC[c.t]:"var(--land)",dim=c&&!visible(c)?' opacity=".35"':"";
+    const on=sel===f.n;
+    paths+=`<path class="${c||t.reg?"f":""}" data-c="${esc(f.n)}" d="${d}" fill="${fill}"${dim} stroke="${on?"var(--ink)":"var(--edge)"}" stroke-width="${on?2.5:t.reg?1.5:.6}"/>`;
+    const big=f.g.map(centroid).sort((a,b)=>b[2]-a[2])[0],[cx,cy]=P(big);
+    if(c&&visible(c))dots.push({c,cx,cy,r:Math.max(4,Math.sqrt(c.l/maxL)*(W<520?16:26))});
+    if(t.reg)labs.push({n:f.n,cx,cy,big:f.n==="Chapadinha"});
+    else if(c&&visible(c)&&(c.t===0||on))labs.push({n:f.n,cx,cy,big:on});
+  }
+  dots.sort((a,b)=>b.r-a.r);
+  const circ=dots.map(d=>`<circle data-c="${esc(d.c.n)}" cx="${d.cx.toFixed(1)}" cy="${d.cy.toFixed(1)}" r="${d.r.toFixed(1)}" fill="${t.reg?"var(--t1)":TC[d.c.t]}" fill-opacity=".85" stroke="var(--edge)" stroke-width="1.5"/>`).join("");
+  const boxes=[];let txt="";
+  labs.sort((a,b)=>(b.big-a.big)||((by[b.n]?.l||0)-(by[a.n]?.l||0)));
+  for(const l of labs){
+    const fs=l.big?17:13,w=l.n.length*fs*.56,h=fs+4;
+    let x=l.cx+8,y=l.cy+4,anchor="start";
+    if(x+w>W-4){x=l.cx-8;anchor="end"}
+    const bx=anchor==="start"?x:x-w,b=[bx,y-h+3,bx+w,y+3];
+    if(boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
+    boxes.push(b);txt+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${l.big?' class="big"':""}>${esc(t.reg&&l.big?l.n.toUpperCase():l.n)}</text>`;
+  }
+  svg.innerHTML=paths+circ+txt;
+}
+function setTab(id){tab=TABS.find(t=>t.id===id);sel=null;ftier=-1;fpolo="";renderTop();renderSide();draw()}
+function pick(n){sel=sel===n?null:n;renderSide();draw()}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.t)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ftier=+b.dataset.f;renderSide();draw()});
+$("chips").addEventListener("change",e=>{if(e.target.id==="polo"){fpolo=e.target.value;renderSide();draw()}});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".row");if(b)pick(b.dataset.c)});
+svg.addEventListener("click",e=>{const el=e.target.closest("[data-c]");if(el&&(el.tagName==="circle"||el.classList.contains("f")))pick(el.dataset.c)});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+renderTop();renderSide();
+(async()=>{
+  try{
+    const r=await fetch("geo.json");if(!r.ok)throw new Error(r.status);
+    const rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("wait").textContent=`Carregando mapa… ${Math.round(got/1024)} KB`}
+    const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+    GEO=JSON.parse(new TextDecoder().decode(buf));$("wait").remove();draw();
+  }catch(err){$("wait").textContent="Não foi possível carregar o mapa. A lista ao lado continua válida."}
+})();
+}
+</script>
+</body>
+</html>
